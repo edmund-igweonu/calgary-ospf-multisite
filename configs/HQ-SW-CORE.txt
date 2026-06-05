@@ -1,0 +1,219 @@
+HQ-SW-CORE#sh run 
+Building configuration...
+
+Current configuration : 3834 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname HQ-SW-CORE
+!
+!
+no profinet
+enable secret 5 $1$mERr$gXlgC8JwQFrsSjdkOM2hc1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username netadmin privilege 15 secret 5 $1$mERr$gXlgC8JwQFrsSjdkOM2hc1
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name calgarynet.local
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,99-100 priority 4096
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ description TRUNK_TO_HQ-ACC-SW1
+ switchport trunk allowed vlan 10,20,100
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ description TRUNK_TO_HQ-ACC-SW2
+ switchport trunk allowed vlan 30,40,100
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ description TRUNK_TO_HQ-ACC-SW3
+ switchport trunk allowed vlan 50,60,100
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+ description TO_HQ-SERVER-FARM
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description TO_HQ-CORE-R1
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 000a.4102.9401
+ ip address 10.10.10.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan20
+ mac-address 000a.4102.9402
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan30
+ mac-address 000a.4102.9403
+ ip address 10.10.30.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan40
+ mac-address 000a.4102.9404
+ ip address 10.10.40.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan50
+ mac-address 000a.4102.9405
+ ip address 10.10.50.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan60
+ mac-address 000a.4102.9406
+ ip address 192.168.60.1 255.255.255.0
+ ip helper-address 10.40.10.10
+!
+interface Vlan99
+ mac-address 000a.4102.9407
+ ip address 10.10.99.1 255.255.255.0
+ ip helper-address 10.40.10.10
+!
+interface Vlan100
+ mac-address 000a.4102.9408
+ ip address 10.10.100.1 255.255.255.0
+!
+router ospf 1
+ router-id 2.2.2.2
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ auto-cost reference-bandwidth 1000
+ network 10.10.10.0 0.0.0.255 area 1
+ network 10.10.20.0 0.0.0.255 area 1
+ network 10.10.30.0 0.0.0.255 area 1
+ network 10.10.40.0 0.0.0.255 area 1
+ network 10.10.50.0 0.0.0.255 area 1
+ network 192.168.60.0 0.0.0.255 area 1
+ network 10.10.99.0 0.0.0.255 area 1
+ network 10.10.100.0 0.0.0.255 area 1
+ network 10.0.0.0 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+banner motd ^C HQ-SW-CORE - AUTHORIZED ACCESS ONLY ^C
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 30 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 15 0
+ login local
+ transport input ssh
+line vty 5 15
+ exec-timeout 15 0
+ login local
+ transport input ssh
+!
+!
+!
+!
+end

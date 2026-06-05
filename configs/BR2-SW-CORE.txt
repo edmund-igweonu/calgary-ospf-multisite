@@ -1,0 +1,240 @@
+BR2-SW-CORE#sh run 
+Building configuration...
+
+Current configuration : 4343 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname BR2-SW-CORE
+!
+!
+no profinet
+enable secret 5 $1$mERr$gXlgC8JwQFrsSjdkOM2hc1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username netadmin privilege 15 secret 5 $1$mERr$gXlgC8JwQFrsSjdkOM2hc1
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name calgarynet.local
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 90-91,100 priority 4096
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ description TRUNK_TO_BR2-ACC-SW1
+ switchport trunk allowed vlan 90-91,100
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/4
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/5
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/6
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/7
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/9
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/10
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/11
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/12
+ switchport access vlan 90
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/13
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/16
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/17
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/18
+ switchport access vlan 91
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ description TO_BRANCH2-R1
+ no switchport
+ ip address 10.30.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan90
+ mac-address 0003.e4a8.4301
+ ip address 10.30.10.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan91
+ mac-address 0003.e4a8.4302
+ ip address 10.30.20.1 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip helper-address 10.40.10.10
+!
+interface Vlan100
+ mac-address 0003.e4a8.4303
+ ip address 10.10.100.31 255.255.255.0
+!
+router ospf 1
+ router-id 7.7.7.7
+ log-adjacency-changes
+ area 3 stub
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ auto-cost reference-bandwidth 1000
+ network 10.30.0.0 0.0.0.3 area 3
+ network 10.30.10.0 0.0.0.255 area 3
+ network 10.30.20.0 0.0.0.255 area 3
+ network 10.10.100.0 0.0.0.255 area 3
+!
+ip default-gateway 10.30.0.1
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
