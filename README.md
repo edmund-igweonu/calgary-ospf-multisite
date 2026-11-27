@@ -5,11 +5,8 @@
 ---
 
 ## Overview
-A production-grade multi-site enterprise WAN built and verified in Cisco Packet Tracer.
-Four locations connected via OSPF multi-area routing — a downtown Calgary HQ, two branch
-offices, and a dedicated data centre. Designed to demonstrate enterprise and service provider
-networking skills relevant to Calgary employers across Oil & Gas, Telecom, MSP, and
-Enterprise IT sectors.
+A multi-site enterprise WAN built and verified in Cisco Packet Tracer. Four locations are
+connected with multi-area OSPF: a downtown Calgary HQ, two branch offices and a data centre.
 
 ---
 
@@ -35,7 +32,7 @@ DC (Area 4) --- direct link --- HQ
 ## Skills Demonstrated
 - OSPF multi-area design with proper ABR and backbone configuration
 - Stub areas at both branches reducing LSA overhead
-- Serial HDLC WAN links simulating oil and gas remote site connectivity
+- Serial HDLC WAN links to the remote branch
 - Ethernet WAN link to Branch 2
 - Direct dedicated gigabit link between HQ and DC for low-cost path
 - Inter-VLAN routing via Layer 3 SVIs across 11 VLANs
